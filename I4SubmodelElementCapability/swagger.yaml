@@ -1,0 +1,115 @@
+---
+# Copyleft (c) 2022 Contributors to Smart Data Models initiative
+# OpenAPI 3.2.1 description generated from model.yaml. Do not edit by hand.
+openapi: 3.2.1
+$self: https://smart-data-models.github.io/dataModel.AAS/I4SubmodelElementCapability/swagger.yaml
+info:
+  title: I4SubmodelElementCapability
+  description: Based on IDTA-01001-3-0, describes a generic RAMI4.0 SubmodelElement representing an Capability of a referenced Asset Administration Shell
+  version: 0.0.1
+externalDocs:
+  description: I4SubmodelElementCapability data model
+  url: https://github.com/smart-data-models/dataModel.AAS/tree/master/I4SubmodelElementCapability
+tags:
+- name: ngsi-ld
+  summary: NGSI-LD
+  description: NGSI-LD Linked-data Format
+paths:
+  /ngsi-ld/v1/entities:
+    get:
+      operationId: getI4SubmodelElementCapabilityEntities
+      description: Retrieve a set of entities which matches a specific query from an NGSI-LD system
+      tags:
+      - ngsi-ld
+      parameters:
+      - in: query
+        name: type
+        required: true
+        schema:
+          type: string
+          enum:
+          - I4SubmodelElementCapability
+      responses:
+        '200':
+          description: OK
+          content:
+            application/ld+json:
+              schema:
+                type: array
+                items:
+                  anyOf:
+                  - $ref: '#/components/schemas/I4SubmodelElementCapability'
+                  - description: 'Normalized NGSI-LD entity: every attribute is an object with its NGSI-LD type'
+                    type: object
+                    required:
+                    - id
+                    - type
+              examples:
+                keyvalues:
+                  summary: Key-Values Pairs
+                  description: 'Source: https://smart-data-models.github.io/dataModel.AAS/I4SubmodelElementCapability/examples/example.jsonld'
+                  value:
+                  - id: urn:ngsi-ld:RAMI40:I4SubmodelElementCapability:OperationManagementAgent:PlanOperation
+                    type: I4SubmodelElementCapability
+                    descriptions:
+                    - language: en
+                      text: Submodel capability [contains various data related to the capability of an intelligent agent]
+                    hasDataSpecification: []
+                    idShort: I4SubmodelElementCapability:OperationManagementAgent:PlanOperation
+                    category: PARAMETER
+                    kind: Instance
+                    modelType:
+                      name: Capability
+                    semanticId:
+                      keys:
+                      - local: false
+                        value: ''
+                        index: 0
+                        idType: ''
+                    refI4AASId: urn:ngsi-ld:RAMI40:I4AAS:OperationManagementAgent
+                    refI4SubmodelId: urn:ngsi-ld:RAMI40:I4Submodel:OperationManagementAgent:Capabilities
+                    '@context':
+                    - https://smartdatamodels.org/context.jsonld
+                normalized:
+                  summary: Normalized NGSI-LD
+                  description: 'Source: https://smart-data-models.github.io/dataModel.AAS/I4SubmodelElementCapability/examples/example-normalized.jsonld'
+                  value:
+                  - id: urn:ngsi-ld:RAMI40:I4SubmodelElementCapability:OperationManagementAgent:PlanOperation
+                    type: I4SubmodelElementCapability
+                    descriptions:
+                      type: Property
+                      value:
+                      - language: en
+                        text: Submodel capability [contains various data related to the capability of an intelligent agent]
+                    hasDataSpecification:
+                      type: Property
+                      value: None
+                    idShort:
+                      type: Property
+                      value: I4SubmodelElementCapability:OperationManagementAgent:PlanOperation
+                    category:
+                      type: Property
+                      value: PARAMETER
+                    kind:
+                      type: Property
+                      value: Instance
+                    modelType:
+                      type: Property
+                      value:
+                        name: Capability
+                    semanticId:
+                      type: Property
+                      value:
+                        keys: []
+                    refI4AASId:
+                      type: Property
+                      value: urn:ngsi-ld:RAMI40:I4AAS:OperationManagementAgent
+                    refI4SubmodelId:
+                      type: Property
+                      value: urn:ngsi-ld:RAMI40:I4Submodel:OperationManagementAgent:Capabilities
+                    '@context':
+                    - https://smartdatamodels.org/context.jsonld
+components:
+  schemas:
+    I4SubmodelElementCapability:
+      $ref: https://smart-data-models.github.io/dataModel.AAS/I4SubmodelElementCapability/model.yaml#/I4SubmodelElementCapability

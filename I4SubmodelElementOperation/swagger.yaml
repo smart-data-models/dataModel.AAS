@@ -1,52 +1,192 @@
 ---
 # Copyleft (c) 2022 Contributors to Smart Data Models initiative
-# 
-
-
-components:
-  schemas: 
-    I4SubmodelElementOperation: 
-      $ref: "https://smart-data-models.github.io/dataModel.AAS/I4SubmodelElementOperation/model.yaml#/I4SubmodelElementOperation"
+# OpenAPI 3.2.1 description generated from model.yaml. Do not edit by hand.
+openapi: 3.2.1
+$self: https://smart-data-models.github.io/dataModel.AAS/I4SubmodelElementOperation/swagger.yaml
 info:
-  description:  |
-    Based on IDTA-01001-3-0, describes a generic RAMI4.0 SubmodelElement representing an OPERATION (Command) of a referenced Asset Administration Shell
   title: I4SubmodelElementOperation
-  version: "0.0.1"
-openapi: "3.0.0"
-
-paths: 
-  /ngsi-ld/v1/entities: 
-    get: 
-      description: "Retrieve a set of entities which matches a specific query from an NGSI-LD system"
-      parameters: 
-        - 
-          in: query
-          name: type
-          required: true
-          schema: 
-            enum: 
-              - I4SubmodelElementOperation
-            type: string
-      responses: 
-        ? "200"
-        : 
-          content: 
-            application/ld+json: 
-              examples: 
-                keyvalues: 
-                  summary: "Key-Values Pairs"
-                  value: 
-                    - 
-                      $ref: "https://smart-data-models.github.io/dataModel.AAS/I4SubmodelElementOperation/examples/example.json"
-                normalized: 
-                  summary: "Normalized NGSI-LD"
-                  value: 
-                    - 
-                      $ref: "https://smart-data-models.github.io/dataModel.AAS/I4SubmodelElementOperation/examples/example-normalized.jsonld"
+  description: Based on IDTA-01001-3-0, describes a generic RAMI4.0 SubmodelElement representing an OPERATION (Command) of a referenced Asset Administration Shell
+  version: 0.0.1
+externalDocs:
+  description: I4SubmodelElementOperation data model
+  url: https://github.com/smart-data-models/dataModel.AAS/tree/master/I4SubmodelElementOperation
+tags:
+- name: ngsi-ld
+  summary: NGSI-LD
+  description: NGSI-LD Linked-data Format
+paths:
+  /ngsi-ld/v1/entities:
+    get:
+      operationId: getI4SubmodelElementOperationEntities
+      description: Retrieve a set of entities which matches a specific query from an NGSI-LD system
+      tags:
+      - ngsi-ld
+      parameters:
+      - in: query
+        name: type
+        required: true
+        schema:
+          type: string
+          enum:
+          - I4SubmodelElementOperation
+      responses:
+        '200':
           description: OK
-      tags: 
-        - ngsi-ld
-tags: 
-  - 
-    description: "NGSI-LD Linked-data Format"
-    name: ngsi-ld
+          content:
+            application/ld+json:
+              schema:
+                type: array
+                items:
+                  anyOf:
+                  - $ref: '#/components/schemas/I4SubmodelElementOperation'
+                  - description: 'Normalized NGSI-LD entity: every attribute is an object with its NGSI-LD type'
+                    type: object
+                    required:
+                    - id
+                    - type
+              examples:
+                keyvalues:
+                  summary: Key-Values Pairs
+                  description: 'Source: https://smart-data-models.github.io/dataModel.AAS/I4SubmodelElementOperation/examples/example.jsonld'
+                  value:
+                  - id: urn:ngsi-v2:RAMI40:I4SubmodelElementOperation:OperationalCapability:MRobotExecuteTask:AASMRobotVI
+                    type: I4SubmodelElementOperation
+                    category: PARAMETER
+                    descriptions:
+                    - language: en
+                      text: Submodel operational capability [contains various data related to the operation capability of sensor]
+                    executionState: initiated
+                    hasDataSpecification: []
+                    idShort: MRobotExecuteTask
+                    inoutputVariable: []
+                    inputVariable:
+                    - value: review
+                      hasDataSpecification: []
+                      idShort: TaskID
+                      category: CONSTANT
+                      valueType:
+                        dataObjectType:
+                          name: arg.DataType
+                      kind: Instance
+                      descriptions:
+                      - language: en
+                        text: To give the task id to be executed
+                      modelType:
+                        name: OperationVariable
+                    kind: Instance
+                    modelType:
+                      name: Operation
+                    operationResult:
+                      success: true
+                      isException: false
+                      entity: {}
+                      entityType: string
+                      messages:
+                      - messageType: info
+                        text: no message text
+                        code: no code
+                    outputVariable:
+                    - value: review
+                      hasDataSpecification: []
+                      idShort: CommandStatus
+                      category: CONSTANT
+                      valueType:
+                        dataObjectType:
+                          name: arg.DataType
+                      kind: Instance
+                      descriptions:
+                      - language: en
+                        text: To let the the service consumer know that the command has been received and will be processed
+                      modelType:
+                        name: OperationVariable
+                    refI4AASId: urn:ngsi-v2:RAMI40:I4AAS:MRobotVI:AASMRobotVI
+                    refI4AssetId: urn:ngsi-v2:RAMI40:I4Asset:MRobotVI:AASMRobotVI
+                    refI4SubmodelId: urn:ngsi-v2:RAMI40:I4Submodel:OperationalCapability:AASMRobotVI
+                    requestId: review
+                    semanticId:
+                      keys:
+                      - type: Submodel
+                        local: false
+                        value: ''
+                        index: 0
+                        idType: ''
+                    timeout: 0
+                    '@context':
+                    - https://smart-data-models.github.io/dataModel.AAS/context.jsonld
+                normalized:
+                  summary: Normalized NGSI-LD
+                  description: 'Source: https://smart-data-models.github.io/dataModel.AAS/I4SubmodelElementOperation/examples/example-normalized.jsonld'
+                  value:
+                  - id: urn:ngsi-v2:RAMI40:I4SubmodelElementOperation:OperationalCapability:drop:AGV1
+                    type: I4SubmodelElementOperation
+                    category:
+                      type: Property
+                      value: CONSTANT
+                    descriptions:
+                      type: Property
+                      value:
+                      - language: en
+                        text: Request the AGV to drop a load
+                    hasDataSpecification:
+                      type: Property
+                      value: None
+                    idShort:
+                      type: Property
+                      value: drop
+                    inoutputVariable:
+                      type: Property
+                      value: []
+                    inputVariable:
+                      type: Property
+                      value:
+                      - value: EURO
+                        idShort: loadType
+                      - value: '1'
+                        idShort: loadId
+                      - value: '0'
+                        idShort: height
+                      - value: '0'
+                        idShort: depth
+                      - value: '0'
+                        idShort: side
+                    kind:
+                      type: Property
+                      value: Instance
+                    modelType:
+                      type: Property
+                      value:
+                        name: Operation
+                    operationResult:
+                      type: Property
+                      value: {}
+                    outputVariable:
+                      type: Property
+                      value:
+                      - value: ''
+                        idShort: CommandStatus
+                    refI4AASId:
+                      type: Property
+                      value: urn:ngsi-v2:RAMI40:I4AAS:AGV:AGV1
+                    refI4AssetId:
+                      type: Property
+                      value: urn:ngsi-v2:RAMI40:I4Asset:AGV:AGV1
+                    refI4SubmodelId:
+                      type: Property
+                      value: urn:ngsi-v2:RAMI40:I4Submodel:OperationalCapability:AGV1
+                    requestId:
+                      type: Property
+                      value: 3b85ce8a-e8dd-4918-b327-c049e7b3d127
+                    semanticId:
+                      type: Property
+                      value:
+                        keys: []
+                    timeout:
+                      type: Property
+                      value: 0
+                    valueId:
+                      type: Property
+                      value: unused
+components:
+  schemas:
+    I4SubmodelElementOperation:
+      $ref: https://smart-data-models.github.io/dataModel.AAS/I4SubmodelElementOperation/model.yaml#/I4SubmodelElementOperation
