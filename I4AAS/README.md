@@ -7,7 +7,7 @@ Version: 0.0.1
 Based on IDTA-01001-3-0, describes a generic Asset Administration Shell - AAS - tree, component of the RAMI4.0
 ### Specification
 
-Link to the [interactive specification](https://swagger.lab.fiware.org/?url=https://smart-data-models.github.io/dataModel.AAS/I4AAS/swagger.yaml)
+Link to the [interactive specification](https://smart-data-models.github.io/data-models/swagger-viewer/?url=https://smart-data-models.github.io/dataModel.AAS/I4AAS/swagger.yaml)
 
 Link to the [specification](https://github.com/smart-data-models/dataModel.AAS/blob/master/I4AAS/doc/spec.md)
 

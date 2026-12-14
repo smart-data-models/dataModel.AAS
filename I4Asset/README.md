@@ -7,7 +7,7 @@ Version: 0.0.2
 Based on IDTA-01001-3-0, defines the Asset -instance- linked to a given AAS a generic Asset Administration Shell - AAS -  component of the RAMI4.0
 ### Specification
 
-Link to the [interactive specification](https://swagger.lab.fiware.org/?url=https://smart-data-models.github.io/dataModel.AAS/I4Asset/swagger.yaml)
+Link to the [interactive specification](https://smart-data-models.github.io/data-models/swagger-viewer/?url=https://smart-data-models.github.io/dataModel.AAS/I4Asset/swagger.yaml)
 
 Link to the [specification](https://github.com/smart-data-models/dataModel.AAS/blob/master/I4Asset/doc/spec.md)
 
