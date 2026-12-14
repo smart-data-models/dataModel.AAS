@@ -1,40 +1,40 @@
 I4SubmodelElementProperty:
-  description: 'Based on IDTA-01001-3-0, maps a generic RAMI4.0 SubmodelElement representing a PROPERTY or attribute of a referenced AAS. RAMI4.0 Standard'
+  description: Based on IDTA-01001-3-0, maps a generic RAMI4.0 SubmodelElement representing a PROPERTY or attribute of a referenced AAS. RAMI4.0 Standard
   properties:
     address:
       description: The mailing address
       properties:
         addressCountry:
-          description: 'The country. For example, Spain'
+          description: The country. For example, Spain
           type: string
           x-ngsi:
             model: https://schema.org/addressCountry
             type: Property
         addressLocality:
-          description: 'The locality in which the street address is, and which is in the region'
+          description: The locality in which the street address is, and which is in the region
           type: string
           x-ngsi:
             model: https://schema.org/addressLocality
             type: Property
         addressRegion:
-          description: 'The region in which the locality is, and which is in the country'
+          description: The region in which the locality is, and which is in the country
           type: string
           x-ngsi:
             model: https://schema.org/addressRegion
             type: Property
         district:
-          description: 'A district is a type of administrative division that, in some countries, is managed by the local government'
+          description: A district is a type of administrative division that, in some countries, is managed by the local government
           type: string
           x-ngsi:
             type: Property
         postOfficeBoxNumber:
-          description: 'The post office box number for PO box addresses. For example, 03578'
+          description: The post office box number for PO box addresses. For example, 03578
           type: string
           x-ngsi:
             model: https://schema.org/postOfficeBoxNumber
             type: Property
         postalCode:
-          description: 'The postal code. For example, 24004'
+          description: The postal code. For example, 24004
           type: string
           x-ngsi:
             model: https://schema.org/https://schema.org/postalCode
@@ -75,7 +75,7 @@ I4SubmodelElementProperty:
       items:
         properties:
           type:
-            description: 'Link, url, constraint ID (AAS Version 3.0RC02) or description of the constrain to be applied'
+            description: Link, url, constraint ID (AAS Version 3.0RC02) or description of the constrain to be applied
             type: string
             x-ngsi:
               type: Property
@@ -129,7 +129,7 @@ I4SubmodelElementProperty:
         description: Every element of the data specification
         properties:
           type:
-            description: 'Link, url or description of the specified data. DataSpecification template conformant to IEC61360'
+            description: Link, url or description of the specified data. DataSpecification template conformant to IEC61360
             type: string
             x-ngsi:
               type: Property
@@ -155,32 +155,38 @@ I4SubmodelElementProperty:
             type: Property
       description: Unique identifier of the entity
       x-ngsi:
-        type: Property
+        type: Relationship
     idShort:
       description: Short id is the (short) name of the SubmodelElement within RAMI40 environment
       type: string
       x-ngsi:
         type: Property
     kind:
-      description: 'For the distinction of ''type'' and ''instance'', the term ''kind'' is used'
+      description: For the distinction of 'type' and 'instance', the term 'kind' is used
       type: string
       x-ngsi:
         type: Property
     location:
-      description: 'Geojson reference to the item. It can be Point, LineString, Polygon, MultiPoint, MultiLineString or MultiPolygon'
+      description: Geojson reference to the item. It can be Point, LineString, Polygon, MultiPoint, MultiLineString or MultiPolygon
       oneOf:
         - description: Geojson reference to the item. Point
           properties:
             bbox:
+              description: BBox of the  Point
               items:
                 type: number
               minItems: 4
               type: array
+              x-ngsi:
+                type: Property
             coordinates:
+              description: Coordinates of the Point
               items:
                 type: number
               minItems: 2
               type: array
+              x-ngsi:
+                type: Property
             type:
               enum:
                 - Point
@@ -195,11 +201,15 @@ I4SubmodelElementProperty:
         - description: Geojson reference to the item. LineString
           properties:
             bbox:
+              description: BBox coordinates of the LineString
               items:
                 type: number
               minItems: 4
               type: array
+              x-ngsi:
+                type: Property
             coordinates:
+              description: Coordinates of the LineString
               items:
                 items:
                   type: number
@@ -207,6 +217,8 @@ I4SubmodelElementProperty:
                 type: array
               minItems: 2
               type: array
+              x-ngsi:
+                type: Property
             type:
               enum:
                 - LineString
@@ -221,11 +233,15 @@ I4SubmodelElementProperty:
         - description: Geojson reference to the item. Polygon
           properties:
             bbox:
+              description: BBox coordinates of the Polygon
               items:
                 type: number
               minItems: 4
               type: array
+              x-ngsi:
+                type: Property
             coordinates:
+              description: Coordinates of the Polygon
               items:
                 items:
                   items:
@@ -235,6 +251,8 @@ I4SubmodelElementProperty:
                 minItems: 4
                 type: array
               type: array
+              x-ngsi:
+                type: Property
             type:
               enum:
                 - Polygon
@@ -249,17 +267,23 @@ I4SubmodelElementProperty:
         - description: Geojson reference to the item. MultiPoint
           properties:
             bbox:
+              description: BBox coordinates of the LineString
               items:
                 type: number
               minItems: 4
               type: array
+              x-ngsi:
+                type: Property
             coordinates:
+              description: Coordinates of the MulitPoint
               items:
                 items:
                   type: number
                 minItems: 2
                 type: array
               type: array
+              x-ngsi:
+                type: Property
             type:
               enum:
                 - MultiPoint
@@ -274,11 +298,15 @@ I4SubmodelElementProperty:
         - description: Geojson reference to the item. MultiLineString
           properties:
             bbox:
+              description: BBox coordinates of the LineString
               items:
                 type: number
               minItems: 4
               type: array
+              x-ngsi:
+                type: Property
             coordinates:
+              description: Coordinates of the MultiLineString
               items:
                 items:
                   items:
@@ -288,6 +316,8 @@ I4SubmodelElementProperty:
                 minItems: 2
                 type: array
               type: array
+              x-ngsi:
+                type: Property
             type:
               enum:
                 - MultiLineString
@@ -307,6 +337,7 @@ I4SubmodelElementProperty:
               minItems: 4
               type: array
             coordinates:
+              description: Coordinates of the MultiPolygon
               items:
                 items:
                   items:
@@ -318,6 +349,8 @@ I4SubmodelElementProperty:
                   type: array
                 type: array
               type: array
+              x-ngsi:
+                type: Property
             type:
               enum:
                 - MultiPolygon
@@ -332,7 +365,7 @@ I4SubmodelElementProperty:
       x-ngsi:
         type: GeoProperty
     modelType:
-      description: 'For the distinction of ''type'' and ''instance'', the term ''kind'' is used'
+      description: For the distinction of 'type' and 'instance', the term 'kind' is used
       properties:
         name:
           description: Property of the item. Usually -Operation- is set for this type
@@ -365,7 +398,7 @@ I4SubmodelElementProperty:
               type: Property
         description: Unique identifier of the entity
         x-ngsi:
-          type: Property
+          type: Relationship
       type: array
       x-ngsi:
         type: Property
@@ -397,7 +430,7 @@ I4SubmodelElementProperty:
       x-ngsi:
         type: Property
     semanticId:
-      description: 'It refers to an external information source, which explains the formulation of the submodel element'
+      description: It refers to an external information source, which explains the formulation of the submodel element
       properties:
         keys:
           description: Set of keys linked to the sematicID of the model in an object
@@ -434,7 +467,7 @@ I4SubmodelElementProperty:
       x-ngsi:
         type: Property
     source:
-      description: 'A sequence of characters giving the original source of the entity data as a URL. Recommended to be the fully qualified domain name of the source provider, or the URL to the source object'
+      description: A sequence of characters giving the original source of the entity data as a URL. Recommended to be the fully qualified domain name of the source provider, or the URL to the source object
       type: string
       x-ngsi:
         type: Property
@@ -446,11 +479,9 @@ I4SubmodelElementProperty:
       x-ngsi:
         type: Property
     value:
-      description: Property.The given value in string/integer format
+      description: Property.The given value in string/integer format. Format only in String that can allocate any type
       type:
-        - integer
         - string
-        - number
     valueId:
       description: ID of the item of the submodel elements
       type: string
@@ -460,7 +491,7 @@ I4SubmodelElementProperty:
       description: Property.The value type used in string format
       properties:
         dataObjectType:
-          description: 'Property of the item. string, integer, float, num etc. are used set for this type'
+          description: Property of the item. string, integer, float, num etc. are used set for this type
           properties:
             name:
               description: Name of the property
@@ -476,7 +507,7 @@ I4SubmodelElementProperty:
     - type
   type: object
   x-derived-from: https://industrialdigitaltwin.org/en/wp-content/uploads/sites/2/2023/04/IDTA-01001-3-0_SpecificationAssetAdministrationShell_Part1_Metamodel.pdf
-  x-disclaimer: 'Redistribution and use in source and binary forms, with or without modification, are permitted  provided that the license conditions are met. Copyleft (c) 2024 Contributors to Smart Data Models Program'
+  x-disclaimer: Redistribution and use in source and binary forms, with or without modification, are permitted  provided that the license conditions are met. Copyleft (c) 2023 Contributors to Smart Data Models Program
   x-license-url: https://github.com/smart-data-models/dataModel.AAS/blob/master/I4SubmodelElementProperty/LICENSE.md
   x-model-schema: https://smart-data-models.github.io/dataModel.AAS/I4SubmodelElementProperty/schema.json
   x-model-tags: Corosect

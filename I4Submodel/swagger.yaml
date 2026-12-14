@@ -1,52 +1,205 @@
 ---
 # Copyleft (c) 2022 Contributors to Smart Data Models initiative
-# 
-
-
-components:
-  schemas: 
-    I4Submodel: 
-      $ref: "https://smart-data-models.github.io/dataModel.AAS/I4Submodel/model.yaml#/I4Submodel"
+# OpenAPI 3.2.1 description generated from model.yaml. Do not edit by hand.
+openapi: 3.2.1
+$self: https://smart-data-models.github.io/dataModel.AAS/I4Submodel/swagger.yaml
 info:
-  description:  |
-    Based on IDTA-01001-3-0, describes a generic submodel component of the RAMI4.0 Asset Administration Shell
   title: I4Submodel
-  version: "0.0.1"
-openapi: "3.0.0"
-
-paths: 
-  /ngsi-ld/v1/entities: 
-    get: 
-      description: "Retrieve a set of entities which matches a specific query from an NGSI-LD system"
-      parameters: 
-        - 
-          in: query
-          name: type
-          required: true
-          schema: 
-            enum: 
-              - I4Submodel
-            type: string
-      responses: 
-        ? "200"
-        : 
-          content: 
-            application/ld+json: 
-              examples: 
-                keyvalues: 
-                  summary: "Key-Values Pairs"
-                  value: 
-                    - 
-                      $ref: "https://smart-data-models.github.io/dataModel.AAS/I4Submodel/examples/example.json"
-                normalized: 
-                  summary: "Normalized NGSI-LD"
-                  value: 
-                    - 
-                      $ref: "https://smart-data-models.github.io/dataModel.AAS/I4Submodel/examples/example-normalized.jsonld"
+  description: Based on IDTA-01001-3-0, describes a generic submodel component of the RAMI4.0 Asset Administration Shell
+  version: 0.0.1
+externalDocs:
+  description: I4Submodel data model
+  url: https://github.com/smart-data-models/dataModel.AAS/tree/master/I4Submodel
+tags:
+- name: ngsi-ld
+  summary: NGSI-LD
+  description: NGSI-LD Linked-data Format
+paths:
+  /ngsi-ld/v1/entities:
+    get:
+      operationId: getI4SubmodelEntities
+      description: Retrieve a set of entities which matches a specific query from an NGSI-LD system
+      tags:
+      - ngsi-ld
+      parameters:
+      - in: query
+        name: type
+        required: true
+        schema:
+          type: string
+          enum:
+          - I4Submodel
+      responses:
+        '200':
           description: OK
-      tags: 
-        - ngsi-ld
-tags: 
-  - 
-    description: "NGSI-LD Linked-data Format"
-    name: ngsi-ld
+          content:
+            application/ld+json:
+              schema:
+                type: array
+                items:
+                  anyOf:
+                  - $ref: '#/components/schemas/I4Submodel'
+                  - description: 'Normalized NGSI-LD entity: every attribute is an object with its NGSI-LD type'
+                    type: object
+                    required:
+                    - id
+                    - type
+              examples:
+                keyvalues:
+                  summary: Key-Values Pairs
+                  description: 'Source: https://smart-data-models.github.io/dataModel.AAS/I4Submodel/examples/example.jsonld'
+                  value:
+                  - id: urn:ngsi-v2:RAMI40:I4Submodel:TechnicalData:AASMRobotVI
+                    type: I4Submodel
+                    administration:
+                      version: '1.0'
+                      revision: ''
+                    category: CONSTANT
+                    descriptions:
+                    - language: en
+                      text: Contains technical data related to ICrate
+                    hasDataSpecification: []
+                    idShort: TechnicalData
+                    identification:
+                      idType: IRI
+                      id: urn:ngsi-v2:RAMI40:I4Submodel:TechnicalData:AASMRobotVI
+                    kind: Instance
+                    modelType:
+                      name: Submodel
+                    qualifiers: []
+                    refI4AASId: urn:ngsi-v2:RAMI40:I4AAS:MRobotVI:AASMRobotVI
+                    refI4AssetId: urn:ngsi-v2:RAMI40:I4Asset:MRobotVI:AASMRobotVI
+                    semanticId:
+                      keys: []
+                    submodelElements:
+                    - refI4SubmodelElement: urn:ngsi-v2:RAMI40:I4SubmodelElementProperty:TechnicalData:MRobotTaskConfigured:AASMRobotVI
+                      idShort: MRobotTaskConfigured
+                      category: PARAMETER
+                      modelType:
+                        name: Property
+                    - refI4SubmodelElement: urn:ngsi-v2:RAMI40:I4SubmodelElementProperty:TechnicalData:MRobotMovementStatusConfigured:AASMRobotVI
+                      idShort: MRobotMovementStatusConfigured
+                      category: PARAMETER
+                      modelType:
+                        name: Property
+                    - refI4SubmodelElement: urn:ngsi-v2:RAMI40:I4SubmodelElementProperty:TechnicalData:StatusConfigured:AASMRobotVI
+                      idShort: StatusConfigured
+                      category: PARAMETER
+                      modelType:
+                        name: Property
+                    - refI4SubmodelElement: urn:ngsi-v2:RAMI40:I4SubmodelElementProperty:TechnicalData:TaskStatusConfigured:AASMRobotVI
+                      idShort: TaskStatusConfigured
+                      category: PARAMETER
+                      modelType:
+                        name: Property
+                    - refI4SubmodelElement: urn:ngsi-v2:RAMI40:I4SubmodelElementProperty:TechnicalData:VIConfiguredInspectionType:AASMRobotVI
+                      idShort: VIConfiguredInspectionType
+                      category: PARAMETER
+                      modelType:
+                        name: Property
+                    - refI4SubmodelElement: urn:ngsi-v2:RAMI40:I4SubmodelElementProperty:TechnicalData:VIConfiguredFarmType:AASMRobotVI
+                      idShort: VIConfiguredFarmType
+                      category: PARAMETER
+                      modelType:
+                        name: Property
+                    - refI4SubmodelElement: urn:ngsi-v2:RAMI40:I4SubmodelElementProperty:TechnicalData:VIConfiguredDOL:AASMRobotVI
+                      idShort: VIConfiguredDOL
+                      category: PARAMETER
+                      modelType:
+                        name: Property
+                    '@context':
+                    - https://raw.githubusercontent.com/smart-data-models/dataModel.AAS/master/context.jsonld
+                normalized:
+                  summary: Normalized NGSI-LD
+                  description: 'Source: https://smart-data-models.github.io/dataModel.AAS/I4Submodel/examples/example-normalized.jsonld'
+                  value:
+                  - id: urn:ngsi-v2:RAMI40:I4Submodel:TechnicalData:AASMRobotVI
+                    type: I4Submodel
+                    administration:
+                      type: Property
+                      value:
+                        version: '1.0'
+                        revision: ''
+                    category:
+                      type: Property
+                      value: CONSTANT
+                    descriptions:
+                      type: Property
+                      value:
+                      - language: en
+                        text: Contains technical data related to ICrate
+                    hasDataSpecification:
+                      type: Property
+                      value: []
+                    idShort:
+                      type: Property
+                      value: TechnicalData
+                    identification:
+                      type: Property
+                      value:
+                        idType: IRI
+                        id: urn:ngsi-v2:RAMI40:I4Submodel:TechnicalData:AASMRobotVI
+                    kind:
+                      type: Property
+                      value: Instance
+                    modelType:
+                      type: Property
+                      value:
+                        name: Submodel
+                    qualifiers:
+                      type: Property
+                      value: []
+                    refI4AASId:
+                      type: Property
+                      value: urn:ngsi-v2:RAMI40:I4AAS:MRobotVI:AASMRobotVI
+                    refI4AssetId:
+                      type: Property
+                      value: urn:ngsi-v2:RAMI40:I4Asset:MRobotVI:AASMRobotVI
+                    semanticId:
+                      type: Property
+                      value:
+                        keys: []
+                    submodelElements:
+                      type: Property
+                      value:
+                      - refI4SubmodelElement: urn:ngsi-v2:RAMI40:I4SubmodelElementProperty:TechnicalData:MRobotTaskConfigured:AASMRobotVI
+                        idShort: MRobotTaskConfigured
+                        category: PARAMETER
+                        modelType:
+                          name: Property
+                      - refI4SubmodelElement: urn:ngsi-v2:RAMI40:I4SubmodelElementProperty:TechnicalData:MRobotMovementStatusConfigured:AASMRobotVI
+                        idShort: MRobotMovementStatusConfigured
+                        category: PARAMETER
+                        modelType:
+                          name: Property
+                      - refI4SubmodelElement: urn:ngsi-v2:RAMI40:I4SubmodelElementProperty:TechnicalData:StatusConfigured:AASMRobotVI
+                        idShort: StatusConfigured
+                        category: PARAMETER
+                        modelType:
+                          name: Property
+                      - refI4SubmodelElement: urn:ngsi-v2:RAMI40:I4SubmodelElementProperty:TechnicalData:TaskStatusConfigured:AASMRobotVI
+                        idShort: TaskStatusConfigured
+                        category: PARAMETER
+                        modelType:
+                          name: Property
+                      - refI4SubmodelElement: urn:ngsi-v2:RAMI40:I4SubmodelElementProperty:TechnicalData:VIConfiguredInspectionType:AASMRobotVI
+                        idShort: VIConfiguredInspectionType
+                        category: PARAMETER
+                        modelType:
+                          name: Property
+                      - refI4SubmodelElement: urn:ngsi-v2:RAMI40:I4SubmodelElementProperty:TechnicalData:VIConfiguredFarmType:AASMRobotVI
+                        idShort: VIConfiguredFarmType
+                        category: PARAMETER
+                        modelType:
+                          name: Property
+                      - refI4SubmodelElement: urn:ngsi-v2:RAMI40:I4SubmodelElementProperty:TechnicalData:VIConfiguredDOL:AASMRobotVI
+                        idShort: VIConfiguredDOL
+                        category: PARAMETER
+                        modelType:
+                          name: Property
+                    '@context':
+                    - https://raw.githubusercontent.com/smart-data-models/dataModel.AAS/master/context.jsonld
+components:
+  schemas:
+    I4Submodel:
+      $ref: https://smart-data-models.github.io/dataModel.AAS/I4Submodel/model.yaml#/I4Submodel

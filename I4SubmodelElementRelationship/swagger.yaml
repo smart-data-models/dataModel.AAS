@@ -1,0 +1,119 @@
+---
+# Copyleft (c) 2022 Contributors to Smart Data Models initiative
+# OpenAPI 3.2.1 description generated from model.yaml. Do not edit by hand.
+openapi: 3.2.1
+$self: https://smart-data-models.github.io/dataModel.AAS/I4SubmodelElementRelationship/swagger.yaml
+info:
+  title: I4SubmodelElementRelationship
+  description: Based on IDTA-01001-3-0, describes a generic RAMI4.0 SubmodelElement representing an Relationship of a referenced Asset Administration Shell
+  version: 0.0.1
+externalDocs:
+  description: I4SubmodelElementRelationship data model
+  url: https://github.com/smart-data-models/dataModel.AAS/tree/master/I4SubmodelElementRelationship
+tags:
+- name: ngsi-ld
+  summary: NGSI-LD
+  description: NGSI-LD Linked-data Format
+paths:
+  /ngsi-ld/v1/entities:
+    get:
+      operationId: getI4SubmodelElementRelationshipEntities
+      description: Retrieve a set of entities which matches a specific query from an NGSI-LD system
+      tags:
+      - ngsi-ld
+      parameters:
+      - in: query
+        name: type
+        required: true
+        schema:
+          type: string
+          enum:
+          - I4SubmodelElementRelationship
+      responses:
+        '200':
+          description: OK
+          content:
+            application/ld+json:
+              schema:
+                type: array
+                items:
+                  anyOf:
+                  - $ref: '#/components/schemas/I4SubmodelElementRelationship'
+                  - description: 'Normalized NGSI-LD entity: every attribute is an object with its NGSI-LD type'
+                    type: object
+                    required:
+                    - id
+                    - type
+              examples:
+                keyvalues:
+                  summary: Key-Values Pairs
+                  description: 'Source: https://smart-data-models.github.io/dataModel.AAS/I4SubmodelElementRelationship/examples/example.jsonld'
+                  value:
+                  - id: urn:ngsi-ld:RAMI40:I4SubmodelElementRelationship:OperationManagementAgent:PlanOperation
+                    type: I4SubmodelElementRelationship
+                    descriptions:
+                    - language: en
+                      text: Submodel Relationship [contains various data related to the Relationship of an intelligent agent capability to its operations]
+                    hasDataSpecification: []
+                    idShort: I4SubmodelElementRelationship:OperationManagementAgent:PlanOperation
+                    category: PARAMETER
+                    kind: Instance
+                    modelType:
+                      name: Relationship
+                    semanticId:
+                      keys:
+                      - local: false
+                        value: ''
+                        index: 0
+                        idType: ''
+                    refI4AASId: urn:ngsi-ld:RAMI40:I4AAS:OperationManagementAgent
+                    first: urn:ngsi-ld:RAMI40:I4SubmodelElementCapability:OperationManagementAgent:PlanOperation
+                    second: urn:ngsi-ld:RAMI40:I4SubmodelElementOperation:OperationManagementAgent:PlanOperationSchedule
+                    '@context':
+                    - https://smartdatamodels.org/context.jsonld
+                normalized:
+                  summary: Normalized NGSI-LD
+                  description: 'Source: https://smart-data-models.github.io/dataModel.AAS/I4SubmodelElementRelationship/examples/example-normalized.jsonld'
+                  value:
+                  - id: urn:ngsi-ld:RAMI40:I4SubmodelElementRelationship:OperationManagementAgent:PlanOperation
+                    type: I4SubmodelElementRelationship
+                    descriptions:
+                      type: Property
+                      value:
+                      - language: en
+                        text: Submodel Relationship [contains various data related to the Relationship of an intelligent agent capability to its operations]
+                    hasDataSpecification:
+                      type: Property
+                      value: None
+                    idShort:
+                      type: Property
+                      value: I4SubmodelElementRelationship:OperationManagementAgent:PlanOperation
+                    category:
+                      type: Property
+                      value: PARAMETER
+                    kind:
+                      type: Property
+                      value: Instance
+                    modelType:
+                      type: Property
+                      value:
+                        name: Relationship
+                    semanticId:
+                      type: Property
+                      value:
+                        keys: []
+                    refI4AASId:
+                      type: Property
+                      value: urn:ngsi-ld:RAMI40:I4AAS:OperationManagementAgent
+                    first:
+                      type: Property
+                      value: urn:ngsi-ld:RAMI40:I4SubmodelElementCapability:OperationManagementAgent:PlanOperation
+                    second:
+                      type: Property
+                      value: urn:ngsi-ld:RAMI40:I4SubmodelElementOperation:OperationManagementAgent:PlanOperationSchedule
+                    '@context':
+                    - https://smartdatamodels.org/context.jsonld
+components:
+  schemas:
+    I4SubmodelElementRelationship:
+      $ref: https://smart-data-models.github.io/dataModel.AAS/I4SubmodelElementRelationship/model.yaml#/I4SubmodelElementRelationship

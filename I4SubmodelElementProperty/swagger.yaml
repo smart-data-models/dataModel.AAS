@@ -1,52 +1,109 @@
 ---
 # Copyleft (c) 2022 Contributors to Smart Data Models initiative
-# 
-
-
-components:
-  schemas: 
-    I4SubmodelElementProperty: 
-      $ref: "https://smart-data-models.github.io/dataModel.AAS/I4SubmodelElementProperty/model.yaml#/I4SubmodelElementProperty"
+# OpenAPI 3.2.1 description generated from model.yaml. Do not edit by hand.
+openapi: 3.2.1
+$self: https://smart-data-models.github.io/dataModel.AAS/I4SubmodelElementProperty/swagger.yaml
 info:
-  description:  |
-    Based on IDTA-01001-3-0, maps a generic RAMI4.0 SubmodelElement representing a PROPERTY or attribute of a referenced AAS. RAMI4.0 Standard
   title: I4SubmodelElementProperty
-  version: "0.0.1"
-openapi: "3.0.0"
-
-paths: 
-  /ngsi-ld/v1/entities: 
-    get: 
-      description: "Retrieve a set of entities which matches a specific query from an NGSI-LD system"
-      parameters: 
-        - 
-          in: query
-          name: type
-          required: true
-          schema: 
-            enum: 
-              - I4SubmodelElementProperty
-            type: string
-      responses: 
-        ? "200"
-        : 
-          content: 
-            application/ld+json: 
-              examples: 
-                keyvalues: 
-                  summary: "Key-Values Pairs"
-                  value: 
-                    - 
-                      $ref: "https://smart-data-models.github.io/dataModel.AAS/I4SubmodelElementProperty/examples/example.json"
-                normalized: 
-                  summary: "Normalized NGSI-LD"
-                  value: 
-                    - 
-                      $ref: "https://smart-data-models.github.io/dataModel.AAS/I4SubmodelElementProperty/examples/example-normalized.jsonld"
+  description: Based on IDTA-01001-3-0, maps a generic RAMI4.0 SubmodelElement representing a PROPERTY or attribute of a referenced AAS. RAMI4.0 Standard
+  version: 0.0.1
+externalDocs:
+  description: I4SubmodelElementProperty data model
+  url: https://github.com/smart-data-models/dataModel.AAS/tree/master/I4SubmodelElementProperty
+tags:
+- name: ngsi-ld
+  summary: NGSI-LD
+  description: NGSI-LD Linked-data Format
+paths:
+  /ngsi-ld/v1/entities:
+    get:
+      operationId: getI4SubmodelElementPropertyEntities
+      description: Retrieve a set of entities which matches a specific query from an NGSI-LD system
+      tags:
+      - ngsi-ld
+      parameters:
+      - in: query
+        name: type
+        required: true
+        schema:
+          type: string
+          enum:
+          - I4SubmodelElementProperty
+      responses:
+        '200':
           description: OK
-      tags: 
-        - ngsi-ld
-tags: 
-  - 
-    description: "NGSI-LD Linked-data Format"
-    name: ngsi-ld
+          content:
+            application/ld+json:
+              schema:
+                type: array
+                items:
+                  anyOf:
+                  - $ref: '#/components/schemas/I4SubmodelElementProperty'
+                  - description: 'Normalized NGSI-LD entity: every attribute is an object with its NGSI-LD type'
+                    type: object
+                    required:
+                    - id
+                    - type
+              examples:
+                keyvalues:
+                  summary: Key-Values Pairs
+                  description: 'Source: https://smart-data-models.github.io/dataModel.AAS/I4SubmodelElementProperty/examples/example.jsonld'
+                  value:
+                  - id: urn:ngsi-v2:RAMI40:I4SubmodelElementProperty:AssetConditionMonitoring:MRobotStatus:AASMRobotVI
+                    type: I4SubmodelElementProperty
+                    category: PARAMETER
+                    constraints: []
+                    descriptions:
+                    - language: en
+                      text: Telling about the overall status of the robot
+                    hasDataSpecification: []
+                    idShort: MRobotStatus
+                    kind: Instance
+                    modelType:
+                      name: Property
+                    refI4AASId: urn:ngsi-v2:RAMI40:I4AAS:MRobotVI:AASMRobotVI
+                    refI4AssetId: urn:ngsi-v2:RAMI40:I4Asset:MRobotVI:AASMRobotVI
+                    refI4SubmodelId: urn:ngsi-v2:RAMI40:I4Submodel:AssetConditionMonitoring:AASMRobotVI
+                    semanticId:
+                      keys:
+                      - type: ConceptDescription
+                        local: true
+                        value: 0173-1#02-ABC132#001
+                        index: 0
+                        idType: IRDI
+                    value: 21
+                    valueId: ref033X
+                    valueType:
+                      dataObjectType:
+                        name: string
+                    '@context':
+                    - https://smart-data-models.github.io/dataModel.AAS/context.jsonld
+                normalized:
+                  summary: Normalized NGSI-LD
+                  description: 'Source: https://smart-data-models.github.io/dataModel.AAS/I4SubmodelElementProperty/examples/example-normalized.jsonld'
+                  value:
+                  - id: urn:ngsi-v2:RAMI40:I4SubmodelElementProperty:OperationalData:VIResults:AASMRobotVI
+                    type: I4SubmodelElementProperty
+                    idShort:
+                      type: Property
+                      value: VIResults
+                    refI4AASId:
+                      type: Property
+                      value: urn:ngsi-v2:RAMI40:I4AAS:MRobotVI:AASMRobotVI
+                    refI4AssetId:
+                      type: Property
+                      value: urn:ngsi-v2:RAMI40:I4Asset:MRobotVI:AASMRobotVI
+                    refI4SubmodelId:
+                      type: Property
+                      value: urn:ngsi-v2:RAMI40:I4Submodel:OperationalData:AASMRobotVI
+                    value:
+                      type: Property
+                      value:
+                        Egg percentage: 14.385
+                        Crate_ID: 1
+                    '@context':
+                    - https://smart-data-models.github.io/dataModel.AAS/context.jsonld
+components:
+  schemas:
+    I4SubmodelElementProperty:
+      $ref: https://smart-data-models.github.io/dataModel.AAS/I4SubmodelElementProperty/model.yaml#/I4SubmodelElementProperty

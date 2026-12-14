@@ -1,52 +1,148 @@
 ---
 # Copyleft (c) 2022 Contributors to Smart Data Models initiative
-# 
-
-
-components:
-  schemas: 
-    TimeSeries: 
-      $ref: "https://smart-data-models.github.io/dataModel.AAS/TimeSeries/model.yaml#/TimeSeries"
+# OpenAPI 3.2.1 description generated from model.yaml. Do not edit by hand.
+openapi: 3.2.1
+$self: https://smart-data-models.github.io/dataModel.AAS/TimeSeries/swagger.yaml
 info:
-  description:  |
-    Time Series can represent raw data, but can also represent main characteristics, textual descriptions or events in a concise way.
   title: TimeSeries
-  version: "0.0.1"
-openapi: "3.0.0"
-
-paths: 
-  /ngsi-ld/v1/entities: 
-    get: 
-      description: "Retrieve a set of entities which matches a specific query from an NGSI-LD system"
-      parameters: 
-        - 
-          in: query
-          name: type
-          required: true
-          schema: 
-            enum: 
-              - TimeSeries
-            type: string
-      responses: 
-        ? "200"
-        : 
-          content: 
-            application/ld+json: 
-              examples: 
-                keyvalues: 
-                  summary: "Key-Values Pairs"
-                  value: 
-                    - 
-                      $ref: "https://smart-data-models.github.io/dataModel.AAS/TimeSeries/examples/example.json"
-                normalized: 
-                  summary: "Normalized NGSI-LD"
-                  value: 
-                    - 
-                      $ref: "https://smart-data-models.github.io/dataModel.AAS/TimeSeries/examples/example-normalized.jsonld"
+  description: Time Series can represent raw data, but can also represent main characteristics, textual descriptions or events in a concise way.
+  version: 0.0.1
+externalDocs:
+  description: TimeSeries data model
+  url: https://github.com/smart-data-models/dataModel.AAS/tree/master/TimeSeries
+tags:
+- name: ngsi-ld
+  summary: NGSI-LD
+  description: NGSI-LD Linked-data Format
+paths:
+  /ngsi-ld/v1/entities:
+    get:
+      operationId: getTimeSeriesEntities
+      description: Retrieve a set of entities which matches a specific query from an NGSI-LD system
+      tags:
+      - ngsi-ld
+      parameters:
+      - in: query
+        name: type
+        required: true
+        schema:
+          type: string
+          enum:
+          - TimeSeries
+      responses:
+        '200':
           description: OK
-      tags: 
-        - ngsi-ld
-tags: 
-  - 
-    description: "NGSI-LD Linked-data Format"
-    name: ngsi-ld
+          content:
+            application/ld+json:
+              schema:
+                type: array
+                items:
+                  anyOf:
+                  - $ref: '#/components/schemas/TimeSeries'
+                  - description: 'Normalized NGSI-LD entity: every attribute is an object with its NGSI-LD type'
+                    type: object
+                    required:
+                    - id
+                    - type
+              examples:
+                keyvalues:
+                  summary: Key-Values Pairs
+                  description: 'Source: https://smart-data-models.github.io/dataModel.AAS/TimeSeries/examples/example.jsonld'
+                  value:
+                  - id: urn:ngsi-ld:TimeSeriesData:TimeSeriesData
+                    type: TimeSeries
+                    timeSeries:
+                      segments:
+                      - name: ''
+                        description: ''
+                        recordCount: 13134
+                        startTime: '2020-09-19T14:40:38.318'
+                        endTime: '2020-09-19T14:40:38.318'
+                        duration: P3DT4H59M
+                        samplingInterval: 1
+                        samplingRate: 3200
+                        state: 0
+                        lastUpdate: '2020-09-19T14:40:38.318'
+                        externalSegment:
+                          data: ''
+                        linkedSegment:
+                          endpoint: ''
+                          query: ''
+                        internalSegment:
+                          records:
+                          - record00:
+                              time: '2020-09-19T14:40:38.318'
+                              sampleAccelerationX: 0.0
+                              sampleAccelerationY: 0.0
+                              sampleAccelerationZ: 0.0
+                      metadata:
+                        name: ''
+                        description: ''
+                        record:
+                          time: '2020-09-19T14:40:38.318'
+                          sampleAccelerationX: 0.0
+                          sampleAccelerationY: 0.0
+                          sampleAccelerationZ: 0.0
+                    '@context':
+                    - https://raw.githubusercontent.com/smart-data-models/dataModel.OPCUA/master/context.jsonld
+                normalized:
+                  summary: Normalized NGSI-LD
+                  description: 'Source: https://smart-data-models.github.io/dataModel.AAS/TimeSeries/examples/example-normalized.jsonld'
+                  value:
+                  - id: urn:ngsi-ld:TimeSeriesData:TimeSeriesData
+                    type: TimeSeries
+                    timeSeries:
+                      type: Property
+                      value:
+                        segments:
+                        - name: ''
+                          description: ''
+                          recordCount: 13134
+                          startTime: '2020-09-19T14:40:38.318'
+                          endTime: '2020-09-19T14:40:38.318'
+                          duration: P3DT4H59M
+                          samplingInterval: 1
+                          samplingRate: 3200
+                          state: 0
+                          lastUpdate: '2020-09-19T14:40:38.318'
+                          externalSegment:
+                            type: Property
+                            value:
+                              data: ''
+                          linkedSegment:
+                            type: Property
+                            value:
+                              endpoint: ''
+                              query: ''
+                          internalSegment:
+                            type: Property
+                            value:
+                              records:
+                              - type: Property
+                                value:
+                                  record00:
+                                    type: Property
+                                    value:
+                                      time: '2020-09-19T14:40:38.318'
+                                      sampleAccelerationX: 0
+                                      sampleAccelerationY: 0
+                                      sampleAccelerationZ: 0
+                        metadata:
+                          type: Property
+                          value:
+                            name: ''
+                            description: ''
+                            record:
+                              type: Property
+                              value:
+                                time: '2020-09-19T14:40:38.318'
+                                sampleAccelerationX: 0
+                                sampleAccelerationY: 0
+                                sampleAccelerationZ: 0
+                    '@context':
+                    - https://smart-data-models.github.io/dataModel.OPCUA/context.jsonld
+                    - https://raw.githubusercontent.com/smart-data-models/dataModel.OPCUA/master/context.jsonld
+components:
+  schemas:
+    TimeSeries:
+      $ref: https://smart-data-models.github.io/dataModel.AAS/TimeSeries/model.yaml#/TimeSeries
