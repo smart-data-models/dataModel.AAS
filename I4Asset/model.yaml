@@ -1,40 +1,40 @@
 I4Asset:
-  description: 'Based on IDTA-01001-3-0, defines the Asset -instance- linked to a given AAS a generic Asset Administration Shell - AAS -  component of the RAMI4.0'
+  description: Based on IDTA-01001-3-0, defines the Asset -instance- linked to a given AAS a generic Asset Administration Shell - AAS -  component of the RAMI4.0
   properties:
     address:
       description: The mailing address
       properties:
         addressCountry:
-          description: 'The country. For example, Spain'
+          description: The country. For example, Spain
           type: string
           x-ngsi:
             model: https://schema.org/addressCountry
             type: Property
         addressLocality:
-          description: 'The locality in which the street address is, and which is in the region'
+          description: The locality in which the street address is, and which is in the region
           type: string
           x-ngsi:
             model: https://schema.org/addressLocality
             type: Property
         addressRegion:
-          description: 'The region in which the locality is, and which is in the country'
+          description: The region in which the locality is, and which is in the country
           type: string
           x-ngsi:
             model: https://schema.org/addressRegion
             type: Property
         district:
-          description: 'A district is a type of administrative division that, in some countries, is managed by the local government'
+          description: A district is a type of administrative division that, in some countries, is managed by the local government
           type: string
           x-ngsi:
             type: Property
         postOfficeBoxNumber:
-          description: 'The post office box number for PO box addresses. For example, 03578'
+          description: The post office box number for PO box addresses. For example, 03578
           type: string
           x-ngsi:
             model: https://schema.org/postOfficeBoxNumber
             type: Property
         postalCode:
-          description: 'The postal code. For example, 24004'
+          description: The postal code. For example, 24004
           type: string
           x-ngsi:
             model: https://schema.org/https://schema.org/postalCode
@@ -82,29 +82,41 @@ I4Asset:
         model: https://schema.org/Text
         type: Property
     assetIdentificationModelRef:
-      description: 'An asset typically may be represented by several different identification properties like for example the serial number, its RFID code etc. Such local identification properties are defined in the asset identification submodel'
+      description: An asset typically may be represented by several different identification properties like for example the serial number, its RFID code etc. Such local identification properties are defined in the asset identification submodel
       properties:
         keys:
           description: keys for the asset instance
           items:
-            - description: 'Property. object containing the properties type, local, value, index and idtype'
-              properties:
-                idType:
-                  description: Property. idType of the item
-                  type: string
-                index:
-                  description: Property. Integer related to the item
-                  type: integer
-                local:
-                  description: Property. True if this is local item. False if not
-                  type: boolean
-                type:
-                  description: Property. Type of the object inside the keys of the assetIdentificationModelRef
-                  type: string
-                value:
-                  description: Property. Value of the item of the object
-                  type: string
-              type: object
+            description: object containing the properties type, local, value, index and idtype
+            properties:
+              idType:
+                description: idType of the item
+                type: string
+                x-ngsi:
+                  type: Property
+              index:
+                description: Integer related to the item
+                type: number
+                x-ngsi:
+                  type: Property
+              local:
+                description: True if this is local item. False if not
+                type: boolean
+                x-ngsi:
+                  type: Property
+              type:
+                description: Type of the object inside the keys of the assetIdentificationModelRef
+                type: string
+                x-ngsi:
+                  type: Property
+              value:
+                description: Value of the item of the object
+                type: string
+                x-ngsi:
+                  type: Property
+            type: object
+            x-ngsi:
+              type: Property
           type: array
           x-ngsi:
             type: Property
@@ -117,24 +129,36 @@ I4Asset:
         keys:
           description: Keys for the Semantic ID
           items:
-            - description: 'Property. object containing the properties type, local, value, index and idtype'
-              properties:
-                idType:
-                  description: Property. idType of the item
-                  type: string
-                index:
-                  description: Property. Order of the item in the object
-                  type: integer
-                local:
-                  description: Property. Whether the item is local. False if not
-                  type: boolean
-                type:
-                  description: Property. Type of the object inside the keys of the billOfMaterialRef
-                  type: string
-                value:
-                  description: Property. Value of the item of the object
-                  type: string
-              type: object
+            description: object containing the properties type, local, value, index and idtype
+            properties:
+              idType:
+                description: idType of the item
+                type: string
+                x-ngsi:
+                  type: Property
+              index:
+                description: Order of the item in the object
+                type: number
+                x-ngsi:
+                  type: Property
+              local:
+                description: Whether the item is local. False if not
+                type: boolean
+                x-ngsi:
+                  type: Property
+              type:
+                description: Type of the object inside the keys of the billOfMaterialRef
+                type: string
+                x-ngsi:
+                  type: Property
+              value:
+                description: Value of the item of the object
+                type: string
+                x-ngsi:
+                  type: Property
+            type: object
+            x-ngsi:
+              type: Property
           type: array
           x-ngsi:
             type: Property
@@ -194,7 +218,7 @@ I4Asset:
       items:
         properties:
           type:
-            description: 'Link, url or description of the specified data'
+            description: Link, url or description of the specified data
             type: string
             x-ngsi:
               type: Property
@@ -218,7 +242,7 @@ I4Asset:
             type: Property
       description: Unique identifier of the entity
       x-ngsi:
-        type: Property
+        type: Relationship
     idShort:
       description: Short id (name) of the RAMI Instance
       type: string
@@ -234,7 +258,7 @@ I4Asset:
           x-ngsi:
             type: Property
         idType:
-          description: 'Type of the Identifier, eg.IRI or IRD'
+          description: Type of the Identifier, eg.IRI or IRD
           type: string
           x-ngsi:
             type: Property
@@ -249,20 +273,26 @@ I4Asset:
       x-ngsi:
         type: Property
     location:
-      description: 'Geojson reference to the item. It can be Point, LineString, Polygon, MultiPoint, MultiLineString or MultiPolygon'
+      description: Geojson reference to the item. It can be Point, LineString, Polygon, MultiPoint, MultiLineString or MultiPolygon
       oneOf:
         - description: Geojson reference to the item. Point
           properties:
             bbox:
+              description: BBox of the  Point
               items:
                 type: number
               minItems: 4
               type: array
+              x-ngsi:
+                type: Property
             coordinates:
+              description: Coordinates of the Point
               items:
                 type: number
               minItems: 2
               type: array
+              x-ngsi:
+                type: Property
             type:
               enum:
                 - Point
@@ -277,11 +307,15 @@ I4Asset:
         - description: Geojson reference to the item. LineString
           properties:
             bbox:
+              description: BBox coordinates of the LineString
               items:
                 type: number
               minItems: 4
               type: array
+              x-ngsi:
+                type: Property
             coordinates:
+              description: Coordinates of the LineString
               items:
                 items:
                   type: number
@@ -289,6 +323,8 @@ I4Asset:
                 type: array
               minItems: 2
               type: array
+              x-ngsi:
+                type: Property
             type:
               enum:
                 - LineString
@@ -303,11 +339,15 @@ I4Asset:
         - description: Geojson reference to the item. Polygon
           properties:
             bbox:
+              description: BBox coordinates of the Polygon
               items:
                 type: number
               minItems: 4
               type: array
+              x-ngsi:
+                type: Property
             coordinates:
+              description: Coordinates of the Polygon
               items:
                 items:
                   items:
@@ -317,6 +357,8 @@ I4Asset:
                 minItems: 4
                 type: array
               type: array
+              x-ngsi:
+                type: Property
             type:
               enum:
                 - Polygon
@@ -331,17 +373,23 @@ I4Asset:
         - description: Geojson reference to the item. MultiPoint
           properties:
             bbox:
+              description: BBox coordinates of the LineString
               items:
                 type: number
               minItems: 4
               type: array
+              x-ngsi:
+                type: Property
             coordinates:
+              description: Coordinates of the MulitPoint
               items:
                 items:
                   type: number
                 minItems: 2
                 type: array
               type: array
+              x-ngsi:
+                type: Property
             type:
               enum:
                 - MultiPoint
@@ -356,11 +404,15 @@ I4Asset:
         - description: Geojson reference to the item. MultiLineString
           properties:
             bbox:
+              description: BBox coordinates of the LineString
               items:
                 type: number
               minItems: 4
               type: array
+              x-ngsi:
+                type: Property
             coordinates:
+              description: Coordinates of the MultiLineString
               items:
                 items:
                   items:
@@ -370,6 +422,8 @@ I4Asset:
                 minItems: 2
                 type: array
               type: array
+              x-ngsi:
+                type: Property
             type:
               enum:
                 - MultiLineString
@@ -389,6 +443,7 @@ I4Asset:
               minItems: 4
               type: array
             coordinates:
+              description: Coordinates of the MultiPolygon
               items:
                 items:
                   items:
@@ -400,6 +455,8 @@ I4Asset:
                   type: array
                 type: array
               type: array
+              x-ngsi:
+                type: Property
             type:
               enum:
                 - MultiPolygon
@@ -447,7 +504,7 @@ I4Asset:
               type: Property
         description: Unique identifier of the entity
         x-ngsi:
-          type: Property
+          type: Relationship
       type: array
       x-ngsi:
         type: Property
@@ -464,7 +521,7 @@ I4Asset:
       x-ngsi:
         type: Property
     source:
-      description: 'A sequence of characters giving the original source of the entity data as a URL. Recommended to be the fully qualified domain name of the source provider, or the URL to the source object'
+      description: A sequence of characters giving the original source of the entity data as a URL. Recommended to be the fully qualified domain name of the source provider, or the URL to the source object
       type: string
       x-ngsi:
         type: Property
@@ -480,8 +537,8 @@ I4Asset:
     - type
   type: object
   x-derived-from: https://industrialdigitaltwin.org/en/wp-content/uploads/sites/2/2023/04/IDTA-01001-3-0_SpecificationAssetAdministrationShell_Part1_Metamodel.pdf
-  x-disclaimer: 'Redistribution and use in source and binary forms, with or without modification, are permitted  provided that the license conditions are met. Copyleft (c) 2024 Contributors to Smart Data Models Program'
+  x-disclaimer: Redistribution and use in source and binary forms, with or without modification, are permitted  provided that the license conditions are met. Copyleft (c) 2023 Contributors to Smart Data Models Program
   x-license-url: https://github.com/smart-data-models/dataModel.AAS/blob/master/I4Asset/LICENSE.md
   x-model-schema: https://smart-data-models.github.io/dataModel.AAS/I4Asset/schema.json
   x-model-tags: Corosect
-  x-version: 0.0.2
+  x-version: 0.0.3

@@ -1,52 +1,197 @@
 ---
 # Copyleft (c) 2022 Contributors to Smart Data Models initiative
-# 
-
-
-components:
-  schemas: 
-    I4AAS: 
-      $ref: "https://smart-data-models.github.io/dataModel.AAS/I4AAS/model.yaml#/I4AAS"
+# OpenAPI 3.2.1 description generated from model.yaml. Do not edit by hand.
+openapi: 3.2.1
+$self: https://smart-data-models.github.io/dataModel.AAS/I4AAS/swagger.yaml
 info:
-  description:  |
-    Based on IDTA-01001-3-0, describes a generic Asset Administration Shell - AAS - tree, component of the RAMI4.0
   title: I4AAS
-  version: "0.0.1"
-openapi: "3.0.0"
-
-paths: 
-  /ngsi-ld/v1/entities: 
-    get: 
-      description: "Retrieve a set of entities which matches a specific query from an NGSI-LD system"
-      parameters: 
-        - 
-          in: query
-          name: type
-          required: true
-          schema: 
-            enum: 
-              - I4AAS
-            type: string
-      responses: 
-        ? "200"
-        : 
-          content: 
-            application/ld+json: 
-              examples: 
-                keyvalues: 
-                  summary: "Key-Values Pairs"
-                  value: 
-                    - 
-                      $ref: "https://smart-data-models.github.io/dataModel.AAS/I4AAS/examples/example.json"
-                normalized: 
-                  summary: "Normalized NGSI-LD"
-                  value: 
-                    - 
-                      $ref: "https://smart-data-models.github.io/dataModel.AAS/I4AAS/examples/example-normalized.jsonld"
+  description: Based on IDTA-01001-3-0, describes a generic Asset Administration Shell - AAS - tree, component of the RAMI4.0
+  version: 0.0.2
+externalDocs:
+  description: I4AAS data model
+  url: https://github.com/smart-data-models/dataModel.AAS/tree/master/I4AAS
+tags:
+- name: ngsi-ld
+  summary: NGSI-LD
+  description: NGSI-LD Linked-data Format
+paths:
+  /ngsi-ld/v1/entities:
+    get:
+      operationId: getI4AASEntities
+      description: Retrieve a set of entities which matches a specific query from an NGSI-LD system
+      tags:
+      - ngsi-ld
+      parameters:
+      - in: query
+        name: type
+        required: true
+        schema:
+          type: string
+          enum:
+          - I4AAS
+      responses:
+        '200':
           description: OK
-      tags: 
-        - ngsi-ld
-tags: 
-  - 
-    description: "NGSI-LD Linked-data Format"
-    name: ngsi-ld
+          content:
+            application/ld+json:
+              schema:
+                type: array
+                items:
+                  anyOf:
+                  - $ref: '#/components/schemas/I4AAS'
+                  - description: 'Normalized NGSI-LD entity: every attribute is an object with its NGSI-LD type'
+                    type: object
+                    required:
+                    - id
+                    - type
+              examples:
+                keyvalues:
+                  summary: Key-Values Pairs
+                  description: 'Source: https://smart-data-models.github.io/dataModel.AAS/I4AAS/examples/example.jsonld'
+                  value:
+                  - id: urn:ngsi-v2:RAMI40:I4AAS:MRobotVI:AASMRobotVI
+                    type: I4AAS
+                    administration:
+                      version: '1.0'
+                      revision: '1.0'
+                    asset:
+                      keys:
+                      - type: Asset
+                        local: true
+                        value: urn:ngsi-v2:RAMI40:I4Asset:MRobotVI:AASMRobotVI
+                        index: 0
+                        idType: IRI
+                    category: CONSTANT
+                    conceptDictionaries: []
+                    descriptions:
+                    - language: en
+                      text: AAS of AASMRobotVI
+                    hasDataSpecification: []
+                    idShort: AASMRobotVI
+                    identification:
+                      idType: IRI
+                      id: urn:ngsi-v2:RAMI40:I4AAS:MRobotVI:AASMRobotVI
+                    modelType:
+                      name: AssetAdministrationShell
+                    refI4AssetId: urn:ngsi-v2:RAMI40:I4Asset:MRobotVI:AASMRobotVI
+                    submodels:
+                    - keys:
+                      - type: Submodel
+                        local: false
+                        value: urn:ngsi-v2:RAMI40:I4Submodel:OperationalCapability:AASMRobotVI
+                        index: 0
+                        idType: IRI
+                    - keys:
+                      - type: Submodel
+                        local: false
+                        value: urn:ngsi-v2:RAMI40:I4Submodel:AssetConditionMonitoring:AASMRobotVI
+                        index: 0
+                        idType: IRI
+                    - keys:
+                      - type: Submodel
+                        local: false
+                        value: urn:ngsi-v2:RAMI40:I4Submodel:TechnicalData:AASMRobotVI
+                        index: 0
+                        idType: IRI
+                    - keys:
+                      - type: Submodel
+                        local: false
+                        value: urn:ngsi-v2:RAMI40:I4Submodel:Nameplate:AASMRobotVI
+                        index: 0
+                        idType: IRI
+                    - keys:
+                      - type: Submodel
+                        local: false
+                        value: urn:ngsi-v2:RAMI40:I4Submodel:OperationalData:AASMRobotVI
+                        index: 0
+                        idType: IRI
+                    '@context':
+                    - https://smart-data-models.github.io/dataModel.AAS/context.jsonld
+                normalized:
+                  summary: Normalized NGSI-LD
+                  description: 'Source: https://smart-data-models.github.io/dataModel.AAS/I4AAS/examples/example-normalized.jsonld'
+                  value:
+                  - id: urn:ngsi-v2:RAMI40:I4AAS:MRobotVI:AASMRobotVI
+                    type: I4AAS
+                    administration:
+                      type: Property
+                      value:
+                        version: '1.0'
+                        revision: '1.0'
+                    asset:
+                      type: Property
+                      value:
+                        keys:
+                        - type: Asset
+                          local: true
+                          value: urn:ngsi-v2:RAMI40:I4Asset:MRobotVI:AASMRobotVI
+                          index: 0
+                          idType: IRI
+                    category:
+                      type: Property
+                      value: CONSTANT
+                    conceptDictionaries:
+                      type: Property
+                      value: []
+                    descriptions:
+                      type: Property
+                      value:
+                      - language: en
+                        text: AAS of AASMRobotVI
+                    hasDataSpecification:
+                      type: Property
+                      value: []
+                    idShort:
+                      type: Property
+                      value: AASMRobotVI
+                    identification:
+                      type: Property
+                      value:
+                        idType: IRI
+                        id: urn:ngsi-v2:RAMI40:I4AAS:MRobotVI:AASMRobotVI
+                    modelType:
+                      type: Property
+                      value:
+                        name: AssetAdministrationShell
+                    refI4AssetId:
+                      type: Property
+                      value: urn:ngsi-v2:RAMI40:I4Asset:MRobotVI:AASMRobotVI
+                    submodels:
+                      type: Property
+                      value:
+                      - keys:
+                        - type: Submodel
+                          local: false
+                          value: urn:ngsi-v2:RAMI40:I4Submodel:OperationalCapability:AASMRobotVI
+                          index: 0
+                          idType: IRI
+                      - keys:
+                        - type: Submodel
+                          local: false
+                          value: urn:ngsi-v2:RAMI40:I4Submodel:AssetConditionMonitoring:AASMRobotVI
+                          index: 0
+                          idType: IRI
+                      - keys:
+                        - type: Submodel
+                          local: false
+                          value: urn:ngsi-v2:RAMI40:I4Submodel:TechnicalData:AASMRobotVI
+                          index: 0
+                          idType: IRI
+                      - keys:
+                        - type: Submodel
+                          local: false
+                          value: urn:ngsi-v2:RAMI40:I4Submodel:Nameplate:AASMRobotVI
+                          index: 0
+                          idType: IRI
+                      - keys:
+                        - type: Submodel
+                          local: false
+                          value: urn:ngsi-v2:RAMI40:I4Submodel:OperationalData:AASMRobotVI
+                          index: 0
+                          idType: IRI
+                    '@context':
+                    - https://smart-data-models.github.io/dataModel.AAS/context.jsonld
+components:
+  schemas:
+    I4AAS:
+      $ref: https://smart-data-models.github.io/dataModel.AAS/I4AAS/model.yaml#/I4AAS

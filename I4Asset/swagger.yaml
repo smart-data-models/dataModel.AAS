@@ -1,52 +1,145 @@
 ---
 # Copyleft (c) 2022 Contributors to Smart Data Models initiative
-# 
-
-
-components:
-  schemas: 
-    I4Asset: 
-      $ref: "https://smart-data-models.github.io/dataModel.AAS/I4Asset/model.yaml#/I4Asset"
+# OpenAPI 3.2.1 description generated from model.yaml. Do not edit by hand.
+openapi: 3.2.1
+$self: https://smart-data-models.github.io/dataModel.AAS/I4Asset/swagger.yaml
 info:
-  description:  |
-    Based on IDTA-01001-3-0, defines the Asset -instance- linked to a given AAS a generic Asset Administration Shell - AAS -  component of the RAMI4.0
   title: I4Asset
-  version: "0.0.2"
-openapi: "3.0.0"
-
-paths: 
-  /ngsi-ld/v1/entities: 
-    get: 
-      description: "Retrieve a set of entities which matches a specific query from an NGSI-LD system"
-      parameters: 
-        - 
-          in: query
-          name: type
-          required: true
-          schema: 
-            enum: 
-              - I4Asset
-            type: string
-      responses: 
-        ? "200"
-        : 
-          content: 
-            application/ld+json: 
-              examples: 
-                keyvalues: 
-                  summary: "Key-Values Pairs"
-                  value: 
-                    - 
-                      $ref: "https://smart-data-models.github.io/dataModel.AAS/I4Asset/examples/example.json"
-                normalized: 
-                  summary: "Normalized NGSI-LD"
-                  value: 
-                    - 
-                      $ref: "https://smart-data-models.github.io/dataModel.AAS/I4Asset/examples/example-normalized.jsonld"
+  description: Based on IDTA-01001-3-0, defines the Asset -instance- linked to a given AAS a generic Asset Administration Shell - AAS -  component of the RAMI4.0
+  version: 0.0.3
+externalDocs:
+  description: I4Asset data model
+  url: https://github.com/smart-data-models/dataModel.AAS/tree/master/I4Asset
+tags:
+- name: ngsi-ld
+  summary: NGSI-LD
+  description: NGSI-LD Linked-data Format
+paths:
+  /ngsi-ld/v1/entities:
+    get:
+      operationId: getI4AssetEntities
+      description: Retrieve a set of entities which matches a specific query from an NGSI-LD system
+      tags:
+      - ngsi-ld
+      parameters:
+      - in: query
+        name: type
+        required: true
+        schema:
+          type: string
+          enum:
+          - I4Asset
+      responses:
+        '200':
           description: OK
-      tags: 
-        - ngsi-ld
-tags: 
-  - 
-    description: "NGSI-LD Linked-data Format"
-    name: ngsi-ld
+          content:
+            application/ld+json:
+              schema:
+                type: array
+                items:
+                  anyOf:
+                  - $ref: '#/components/schemas/I4Asset'
+                  - description: 'Normalized NGSI-LD entity: every attribute is an object with its NGSI-LD type'
+                    type: object
+                    required:
+                    - id
+                    - type
+              examples:
+                keyvalues:
+                  summary: Key-Values Pairs
+                  description: 'Source: https://smart-data-models.github.io/dataModel.AAS/I4Asset/examples/example.jsonld'
+                  value:
+                  - id: urn:ngsi-v2:RAMI40:I4Asset:MRobotVI:AASMRobotVI
+                    type: I4Asset
+                    administration:
+                      version: '1.0'
+                      revision: "\n      "
+                    assetIdentificationModelRef:
+                      keys:
+                      - type: Submodel
+                        local: true
+                        value: urn:ngsi-v2:RAMI40:I4Submodel:NamePlate:AASMRobotVI
+                        index: 0
+                        idType: IRI
+                    billOfMaterialRef:
+                      keys:
+                      - type: Submodel
+                        local: true
+                        value: urn:ngsi-v2:RAMI40:I4Submodel:BillOfMaterial:AASMRobotVI
+                        index: 0
+                        idType: IRI
+                    category: CONSTANT
+                    descriptions:
+                    - language: en
+                      text: MRobotVI asset
+                    hasDataSpecification: []
+                    idShort: MRobotVI
+                    identification:
+                      idType: IRI
+                      id: urn:ngsi-v2:RAMI40:I4Asset:MRobotVI:AASMRobotVI
+                    kind: Instance
+                    modelType:
+                      name: Asset
+                    '@context':
+                    - https://smart-data-models.github.io/dataModel.AAS/context.jsonld
+                normalized:
+                  summary: Normalized NGSI-LD
+                  description: 'Source: https://smart-data-models.github.io/dataModel.AAS/I4Asset/examples/example-normalized.jsonld'
+                  value:
+                  - id: urn:ngsi-v2:RAMI40:I4Asset:MRobotVI:AASMRobotVI
+                    type: I4Asset
+                    administration:
+                      type: Property
+                      value:
+                        version: '1.0'
+                        revision: "\n      "
+                    assetIdentificationModelRef:
+                      type: Property
+                      value:
+                        keys:
+                        - type: Submodel
+                          local: true
+                          value: urn:ngsi-v2:RAMI40:I4Submodel:NamePlate:AASMRobotVI
+                          index: 0
+                          idType: IRI
+                    billOfMaterialRef:
+                      type: Property
+                      value:
+                        keys:
+                        - type: Submodel
+                          local: true
+                          value: urn:ngsi-v2:RAMI40:I4Submodel:BillOfMaterial:AASMRobotVI
+                          index: 0
+                          idType: IRI
+                    category:
+                      type: Property
+                      value: CONSTANT
+                    descriptions:
+                      type: Property
+                      value:
+                      - language: en
+                        text: MRobotVI asset
+                    hasDataSpecification:
+                      type: Property
+                      value: []
+                    idShort:
+                      type: Property
+                      value: Asset
+                    identification:
+                      type: Property
+                      value:
+                        idType: IRI
+                        id: urn:ngsi-v2:RAMI40:I4Asset:MRobotVI:AASMRobotVI
+                    kind:
+                      type: Property
+                      value: Instance
+                    modelType:
+                      type: Property
+                      value:
+                        name: Asset
+                    '@context':
+                    - https://smart-data-models.github.io/dataModel.AAS/context.jsonld
+components:
+  schemas:
+    I4Asset:
+      $ref: https://smart-data-models.github.io/dataModel.AAS/I4Asset/model.yaml#/I4Asset
