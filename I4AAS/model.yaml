@@ -1,40 +1,40 @@
 I4AAS:
-  description: 'Based on IDTA-01001-3-0, describes a generic Asset Administration Shell - AAS - tree, component of the RAMI4.0'
+  description: Based on IDTA-01001-3-0, describes a generic Asset Administration Shell - AAS - tree, component of the RAMI4.0
   properties:
     address:
       description: The mailing address
       properties:
         addressCountry:
-          description: 'The country. For example, Spain'
+          description: The country. For example, Spain
           type: string
           x-ngsi:
             model: https://schema.org/addressCountry
             type: Property
         addressLocality:
-          description: 'The locality in which the street address is, and which is in the region'
+          description: The locality in which the street address is, and which is in the region
           type: string
           x-ngsi:
             model: https://schema.org/addressLocality
             type: Property
         addressRegion:
-          description: 'The region in which the locality is, and which is in the country'
+          description: The region in which the locality is, and which is in the country
           type: string
           x-ngsi:
             model: https://schema.org/addressRegion
             type: Property
         district:
-          description: 'A district is a type of administrative division that, in some countries, is managed by the local government'
+          description: A district is a type of administrative division that, in some countries, is managed by the local government
           type: string
           x-ngsi:
             type: Property
         postOfficeBoxNumber:
-          description: 'The post office box number for PO box addresses. For example, 03578'
+          description: The post office box number for PO box addresses. For example, 03578
           type: string
           x-ngsi:
             model: https://schema.org/postOfficeBoxNumber
             type: Property
         postalCode:
-          description: 'The postal code. For example, 24004'
+          description: The postal code. For example, 24004
           type: string
           x-ngsi:
             model: https://schema.org/https://schema.org/postalCode
@@ -67,9 +67,6 @@ I4AAS:
           type: string
           x-ngsi:
             type: Property
-      required:
-        - version
-        - revision
       type: object
       x-ngsi:
         type: Property
@@ -85,41 +82,43 @@ I4AAS:
         model: https://schema.org/Text
         type: Property
     asset:
-      description: The Asset descripton is filled here
+      description: The Asset description is filled here
       properties:
         keys:
           description: Keys for the Asset
           items:
-            - properties:
-                idType:
-                  description: 'Property. Type of the Identifier, eg.IRI or IRDI'
-                  type: string
-                index:
-                  description: Property. Index encodes the position in the original sequence
-                  type: integer
-                local:
-                  description: Property. It defines whether the asset is created locally or globally
-                  type: boolean
-                type:
-                  description: Property. Type (description) of the asset
-                  enum:
-                    - Asset
-                  type: string
-                value:
-                  description: Property. Here comes the id pointing to the definition of asset
-                  type: string
-              required:
-                - type
-                - local
-                - value
-                - index
-                - idType
-              type: object
+            properties:
+              idType:
+                description: Type of the Identifier, eg.IRI or IRDI
+                type: string
+                x-ngsi:
+                  type: Property
+              index:
+                description: Index encodes the position in the original sequence
+                type: number
+                x-ngsi:
+                  type: Property
+              local:
+                description: It defines whether the asset is created locally or globally
+                type: boolean
+                x-ngsi:
+                  type: Property
+              type:
+                description: Type (description) of the asset
+                enum:
+                  - Asset
+                type: string
+                x-ngsi:
+                  type: Property
+              value:
+                description: Here comes the id pointing to the definition of asset
+                type: string
+                x-ngsi:
+                  type: Property
+            type: object
           type: array
           x-ngsi:
             type: Property
-      required:
-        - keys
       type: object
       x-ngsi:
         type: Property
@@ -133,7 +132,7 @@ I4AAS:
       items:
         properties:
           type:
-            description: 'Link, url, reference or description of the specified I4.0 concept'
+            description: Link, url, reference or description of the specified I4.0 concept
             type: string
             x-ngsi:
               type: Property
@@ -164,7 +163,7 @@ I4AAS:
       x-ngsi:
         type: Property
     descriptions:
-      description: For adding detailed knowldedge about the AAS in different languages
+      description: For adding detailed knowledge about the AAS in different languages
       items:
         properties:
           language:
@@ -177,9 +176,6 @@ I4AAS:
             type: string
             x-ngsi:
               type: Property
-        required:
-          - language
-          - text
         type: object
       type: array
       x-ngsi:
@@ -189,7 +185,7 @@ I4AAS:
       items:
         properties:
           type:
-            description: 'Link, url or descriptionof the specified data'
+            description: Link, url or description of the specified data
             type: string
             x-ngsi:
               type: Property
@@ -213,7 +209,7 @@ I4AAS:
             type: Property
       description: Unique identifier of the entity
       x-ngsi:
-        type: Property
+        type: Relationship
     idShort:
       description: short id is the (short) name of the ASSET ADMINISTRATION SHELL
       type: string
@@ -223,37 +219,40 @@ I4AAS:
       description: Identification of the AAS for the asset. RAMI4.0 environment
       properties:
         id:
-          description: 'Identity information that unambiguously distinguishes one AAS from another one. RAMI4.0 environmet '
+          description: 'Identity information that unambiguously distinguishes one AAS from another one. RAMI4.0 environment '
           format: uri
           type: string
           x-ngsi:
             type: Property
         idType:
-          description: 'Type of the Identifier, eg.IRI or IRDI'
+          description: Type of the Identifier, eg.IRI or IRDI
           type: string
           x-ngsi:
             type: Property
-      required:
-        - idType
-        - id
       type: object
       x-ngsi:
         type: Property
     location:
-      description: 'Geojson reference to the item. It can be Point, LineString, Polygon, MultiPoint, MultiLineString or MultiPolygon'
+      description: Geojson reference to the item. It can be Point, LineString, Polygon, MultiPoint, MultiLineString or MultiPolygon
       oneOf:
         - description: Geojson reference to the item. Point
           properties:
             bbox:
+              description: BBox of the  Point
               items:
                 type: number
               minItems: 4
               type: array
+              x-ngsi:
+                type: Property
             coordinates:
+              description: Coordinates of the Point
               items:
                 type: number
               minItems: 2
               type: array
+              x-ngsi:
+                type: Property
             type:
               enum:
                 - Point
@@ -268,11 +267,15 @@ I4AAS:
         - description: Geojson reference to the item. LineString
           properties:
             bbox:
+              description: BBox coordinates of the LineString
               items:
                 type: number
               minItems: 4
               type: array
+              x-ngsi:
+                type: Property
             coordinates:
+              description: Coordinates of the LineString
               items:
                 items:
                   type: number
@@ -280,6 +283,8 @@ I4AAS:
                 type: array
               minItems: 2
               type: array
+              x-ngsi:
+                type: Property
             type:
               enum:
                 - LineString
@@ -294,11 +299,15 @@ I4AAS:
         - description: Geojson reference to the item. Polygon
           properties:
             bbox:
+              description: BBox coordinates of the Polygon
               items:
                 type: number
               minItems: 4
               type: array
+              x-ngsi:
+                type: Property
             coordinates:
+              description: Coordinates of the Polygon
               items:
                 items:
                   items:
@@ -308,6 +317,8 @@ I4AAS:
                 minItems: 4
                 type: array
               type: array
+              x-ngsi:
+                type: Property
             type:
               enum:
                 - Polygon
@@ -322,17 +333,23 @@ I4AAS:
         - description: Geojson reference to the item. MultiPoint
           properties:
             bbox:
+              description: BBox coordinates of the LineString
               items:
                 type: number
               minItems: 4
               type: array
+              x-ngsi:
+                type: Property
             coordinates:
+              description: Coordinates of the MulitPoint
               items:
                 items:
                   type: number
                 minItems: 2
                 type: array
               type: array
+              x-ngsi:
+                type: Property
             type:
               enum:
                 - MultiPoint
@@ -347,11 +364,15 @@ I4AAS:
         - description: Geojson reference to the item. MultiLineString
           properties:
             bbox:
+              description: BBox coordinates of the LineString
               items:
                 type: number
               minItems: 4
               type: array
+              x-ngsi:
+                type: Property
             coordinates:
+              description: Coordinates of the MultiLineString
               items:
                 items:
                   items:
@@ -361,6 +382,8 @@ I4AAS:
                 minItems: 2
                 type: array
               type: array
+              x-ngsi:
+                type: Property
             type:
               enum:
                 - MultiLineString
@@ -380,6 +403,7 @@ I4AAS:
               minItems: 4
               type: array
             coordinates:
+              description: Coordinates of the MultiPolygon
               items:
                 items:
                   items:
@@ -391,6 +415,8 @@ I4AAS:
                   type: array
                 type: array
               type: array
+              x-ngsi:
+                type: Property
             type:
               enum:
                 - MultiPolygon
@@ -405,15 +431,13 @@ I4AAS:
       x-ngsi:
         type: GeoProperty
     modelType:
-      description: 'For the distinction of ''type'' and ''instance'', the term ''kind'' is used'
+      description: For the distinction of 'type' and 'instance', the term 'kind' is used
       properties:
         name:
           description: Description of the referenced property of the item
           type: string
           x-ngsi:
             type: Property
-      required:
-        - name
       type: object
       x-ngsi:
         type: Property
@@ -440,7 +464,7 @@ I4AAS:
               type: Property
         description: Unique identifier of the entity
         x-ngsi:
-          type: Property
+          type: Relationship
       type: array
       x-ngsi:
         type: Property
@@ -463,12 +487,12 @@ I4AAS:
       x-ngsi:
         type: Property
     source:
-      description: 'A sequence of characters giving the original source of the entity data as a URL. Recommended to be the fully qualified domain name of the source provider, or the URL to the source object'
+      description: A sequence of characters giving the original source of the entity data as a URL. Recommended to be the fully qualified domain name of the source provider, or the URL to the source object
       type: string
       x-ngsi:
         type: Property
     submodels:
-      description: 'AAS contains complex set of informations, submodels provide a separate category for this complex data'
+      description: AAS contains complex set of information, submodels provide a separate category for this complex data
       items:
         description: It clearly identify the attribute of data
         properties:
@@ -503,18 +527,10 @@ I4AAS:
                   type: string
                   x-ngsi:
                     type: Property
-              required:
-                - type
-                - local
-                - value
-                - index
-                - idType
               type: object
             type: array
             x-ngsi:
               type: Property
-        required:
-          - keys
         type: object
         x-ngsi:
           type: Property
@@ -533,8 +549,8 @@ I4AAS:
     - type
   type: object
   x-derived-from: https://industrialdigitaltwin.org/en/wp-content/uploads/sites/2/2023/04/IDTA-01001-3-0_SpecificationAssetAdministrationShell_Part1_Metamodel.pdf
-  x-disclaimer: 'Redistribution and use in source and binary forms, with or without modification, are permitted  provided that the license conditions are met. Copyleft (c) 2024 Contributors to Smart Data Models Program'
+  x-disclaimer: Redistribution and use in source and binary forms, with or without modification, are permitted  provided that the license conditions are met. Copyleft (c) 2023 Contributors to Smart Data Models Program
   x-license-url: https://github.com/smart-data-models/dataModel.AAS/blob/master/I4AAS/LICENSE.md
   x-model-schema: https://smart-data-models.github.io/dataModel.AAS/I4AAS/schema.json
   x-model-tags: Corosect
-  x-version: 0.0.1
+  x-version: 0.0.2

@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$schemaVersion": "0.0.2",
+  "$schemaVersion": "0.0.3",
   "modelTags": "Corosect",
   "$id": "https://smart-data-models.github.io/dataModel.AAS/I4Asset/schema.json",
   "title": "Smart Data Models - RAMI4.0 Asset Administration Shell -Asset- Generic schema",
@@ -44,34 +44,32 @@
             "keys": {
               "type": "array",
               "description": "Property. keys for the asset instance",
-              "items": [
-                {
-                  "type": "object",
-                  "description": "Property. object containing the properties type, local, value, index and idtype",
-                  "properties": {
-                    "type": {
-                      "type": "string",
-                      "description": "Property. Type of the object inside the keys of the assetIdentificationModelRef"
-                    },
-                    "local": {
-                      "type": "boolean",
-                      "description": "Property. True if this is local item. False if not"
-                    },
-                    "value": {
-                      "type": "string",
-                      "description": "Property. Value of the item of the object"
-                    },
-                    "index": {
-                      "type": "integer",
-                      "description": "Property. Integer related to the item"
-                    },
-                    "idType": {
-                      "type": "string",
-                      "description": "Property. idType of the item"
-                    }
+              "items": {
+                "type": "object",
+                "description": "Property. object containing the properties type, local, value, index and idtype",
+                "properties": {
+                  "type": {
+                    "type": "string",
+                    "description": "Property. Type of the object inside the keys of the assetIdentificationModelRef"
+                  },
+                  "local": {
+                    "type": "boolean",
+                    "description": "Property. True if this is local item. False if not"
+                  },
+                  "value": {
+                    "type": "string",
+                    "description": "Property. Value of the item of the object"
+                  },
+                  "index": {
+                    "type": "integer",
+                    "description": "Property. Integer related to the item"
+                  },
+                  "idType": {
+                    "type": "string",
+                    "description": "Property. idType of the item"
                   }
                 }
-              ]
+              }
             }
           }
         },
@@ -82,34 +80,32 @@
             "keys": {
               "type": "array",
               "description": "Property. Keys for the Semantic ID",
-              "items": [
-                {
-                  "type": "object",
-                  "description": "Property. object containing the properties type, local, value, index and idtype",
-                  "properties": {
-                    "type": {
-                      "type": "string",
-                      "description": "Property. Type of the object inside the keys of the billOfMaterialRef"
-                    },
-                    "local": {
-                      "type": "boolean",
-                      "description": "Property. Whether the item is local. False if not"
-                    },
-                    "value": {
-                      "type": "string",
-                      "description": "Property. Value of the item of the object"
-                    },
-                    "index": {
-                      "type": "integer",
-                      "description": "Property. Order of the item in the object"
-                    },
-                    "idType": {
-                      "type": "string",
-                      "description": "Property. idType of the item"
-                    }
+              "items": {
+                "type": "object",
+                "description": "Property. object containing the properties type, local, value, index and idtype",
+                "properties": {
+                  "type": {
+                    "type": "string",
+                    "description": "Property. Type of the object inside the keys of the billOfMaterialRef"
+                  },
+                  "local": {
+                    "type": "boolean",
+                    "description": "Property. Whether the item is local. False if not"
+                  },
+                  "value": {
+                    "type": "string",
+                    "description": "Property. Value of the item of the object"
+                  },
+                  "index": {
+                    "type": "integer",
+                    "description": "Property. Order of the item in the object"
+                  },
+                  "idType": {
+                    "type": "string",
+                    "description": "Property. idType of the item"
                   }
                 }
-              ]
+              }
             }
           }
         },
@@ -170,22 +166,20 @@
         "descriptions": {
           "type": "array",
           "description": "Property. For adding detailed knowledge in different languages",
-          "items": [
-            {
-              "type": "object",
-              "description": "Property. object containing the properties language and text",
-              "properties": {
-                "language": {
-                  "type": "string",
-                  "description": "Property. Substring identifying the language. Acronym according to ISO 639-1"
-                },
-                "text": {
-                  "type": "string",
-                  "description": "Property. Add the description text here"
-                }
+          "items": {
+            "type": "object",
+            "description": "Property. object containing the properties language and text",
+            "properties": {
+              "language": {
+                "type": "string",
+                "description": "Property. Substring identifying the language. Acronym according to ISO 639-1"
+              },
+              "text": {
+                "type": "string",
+                "description": "Property. Add the description text here"
               }
             }
-          ]
+          }
         }
       }
     }
